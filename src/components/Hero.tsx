@@ -10,41 +10,27 @@ const LaptopScene = dynamic(() => import("./LaptopScene"), { ssr: false });
 const roles = ["Software Engineer", "Full-Stack Developer", "Builder of Things"];
 
 export default function Hero() {
-  const roleRef = useRef<HTMLSpanElement>(null);
+  const roleRef   = useRef<HTMLSpanElement>(null);
   const cursorRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
+    let roleIndex = 0, charIndex = 0, deleting = false;
     let timeout: ReturnType<typeof setTimeout>;
-
     const type = () => {
       const current = roles[roleIndex];
       const el = roleRef.current;
       if (!el) return;
-
       if (!deleting) {
         el.textContent = current.slice(0, charIndex + 1);
         charIndex++;
-        if (charIndex === current.length) {
-          deleting = true;
-          timeout = setTimeout(type, 1800);
-          return;
-        }
+        if (charIndex === current.length) { deleting = true; timeout = setTimeout(type, 1800); return; }
       } else {
         el.textContent = current.slice(0, charIndex - 1);
         charIndex--;
-        if (charIndex === 0) {
-          deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          timeout = setTimeout(type, 300);
-          return;
-        }
+        if (charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; timeout = setTimeout(type, 300); return; }
       }
       timeout = setTimeout(type, deleting ? 45 : 80);
     };
-
     timeout = setTimeout(type, 600);
     return () => clearTimeout(timeout);
   }, []);
@@ -52,11 +38,8 @@ export default function Hero() {
   useEffect(() => {
     const el = cursorRef.current;
     if (!el) return;
-    let visible = true;
-    const id = setInterval(() => {
-      visible = !visible;
-      el.style.opacity = visible ? "1" : "0";
-    }, 530);
+    let v = true;
+    const id = setInterval(() => { v = !v; el.style.opacity = v ? "1" : "0"; }, 530);
     return () => clearInterval(id);
   }, []);
 
@@ -65,7 +48,7 @@ export default function Hero() {
       className="relative min-h-screen flex items-center overflow-hidden"
       style={{ backgroundColor: "var(--navy)" }}
     >
-      {/* background grid */}
+      {/* grid bg */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -79,26 +62,25 @@ export default function Hero() {
       <div
         className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full pointer-events-none"
         style={{
-          background:
-            "radial-gradient(circle, rgba(255,238,140,0.07) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(255,238,140,0.07) 0%, transparent 70%)",
           filter: "blur(40px)",
         }}
       />
 
-      <div className="section w-full flex flex-col lg:flex-row items-center gap-12 pt-24">
+      <div className="section w-full flex flex-col lg:flex-row items-center gap-16 pt-24">
         {/* text */}
-        <div className="flex-1 space-y-6">
+        <div className="flex-1 flex flex-col gap-8">
           <h1
-            className="font-bold leading-none"
             style={{
-              fontSize: "clamp(2.8rem, 7vw, 5.5rem)",
+              fontSize: "clamp(3.5rem, 9vw, 7rem)",
+              fontWeight: 900,
               color: "var(--white)",
-              letterSpacing: "-0.02em",
+              letterSpacing: "0.04em",
+              lineHeight: 1.0,
             }}
           >
-            Yashika
-            <br />
-            <span style={{ color: "var(--yellow)" }}>Desai</span>
+            Yashika<br />
+            <span style={{ color: "var(--yellow)", letterSpacing: "0.06em" }}>Desai</span>
           </h1>
 
           <h2
@@ -106,9 +88,7 @@ export default function Hero() {
             style={{ color: "var(--muted)", minHeight: "2rem" }}
           >
             <span ref={roleRef} />
-            <span ref={cursorRef} style={{ color: "var(--yellow)" }}>
-              _
-            </span>
+            <span ref={cursorRef} style={{ color: "var(--yellow)" }}>_</span>
           </h2>
 
           <p
@@ -123,24 +103,11 @@ export default function Hero() {
             <span style={{ color: "var(--white)" }}>alive</span>.
           </p>
 
-          {/* social links with real icons */}
-          <div className="flex items-center gap-5 pt-2">
+          <div className="flex items-center gap-6">
             {[
-              {
-                label: "GitHub",
-                href: "https://github.com",
-                icon: <FaGithub size={18} />,
-              },
-              {
-                label: "LinkedIn",
-                href: "https://linkedin.com",
-                icon: <FaLinkedinIn size={18} />,
-              },
-              {
-                label: "Email",
-                href: "mailto:desaiyashika14@gmail.com",
-                icon: <HiOutlineMail size={20} />,
-              },
+              { label: "GitHub",   href: "https://github.com",             icon: <FaGithub size={20} />   },
+              { label: "LinkedIn", href: "https://linkedin.com",            icon: <FaLinkedinIn size={20} /> },
+              { label: "Email",    href: "mailto:desaiyashika14@gmail.com", icon: <HiOutlineMail size={22} /> },
             ].map((s) => (
               <a
                 key={s.label}
@@ -153,7 +120,7 @@ export default function Hero() {
                 onMouseEnter={(e) => {
                   const el = e.currentTarget as HTMLElement;
                   el.style.color = "var(--yellow)";
-                  el.style.transform = "translateY(-2px)";
+                  el.style.transform = "translateY(-3px)";
                 }}
                 onMouseLeave={(e) => {
                   const el = e.currentTarget as HTMLElement;
@@ -168,7 +135,7 @@ export default function Hero() {
         </div>
 
         {/* 3D laptop */}
-        <div className="flex-1 w-full" style={{ minHeight: "420px" }}>
+        <div className="flex-1 w-full" style={{ minHeight: "460px" }}>
           <LaptopScene />
         </div>
       </div>
