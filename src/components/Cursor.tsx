@@ -3,102 +3,95 @@
 import { useEffect, useRef } from "react";
 
 export default function Cursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const dot = dotRef.current;
-    const ring = ringRef.current;
-    if (!dot || !ring) return;
-
-    let mouseX = 0, mouseY = 0;
-    let ringX = 0, ringY = 0;
-    let rafId: number;
+    const cursor = cursorRef.current;
+    if (!cursor) return;
 
     const onMouseMove = (e: MouseEvent) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+      cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
     };
 
-    const animate = () => {
-      ringX += (mouseX - ringX) * 0.12;
-      ringY += (mouseY - ringY) * 0.12;
-      ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
-      rafId = requestAnimationFrame(animate);
+    const onHoverIn = () => {
+      cursor.style.setProperty("--c-color", "var(--yellow)");
+      cursor.style.setProperty("--c-scale", "1.6");
+      cursor.style.setProperty("--c-opacity", "1");
     };
 
-    const onMouseEnterLink = () => {
-      ring.style.width = "56px";
-      ring.style.height = "56px";
-      ring.style.borderColor = "var(--yellow)";
-      ring.style.backgroundColor = "rgba(255,238,140,0.08)";
-    };
-
-    const onMouseLeaveLink = () => {
-      ring.style.width = "32px";
-      ring.style.height = "32px";
-      ring.style.borderColor = "rgba(255,238,140,0.5)";
-      ring.style.backgroundColor = "transparent";
+    const onHoverOut = () => {
+      cursor.style.setProperty("--c-color", "rgba(255,238,140,0.75)");
+      cursor.style.setProperty("--c-scale", "1");
+      cursor.style.setProperty("--c-opacity", "0.75");
     };
 
     document.addEventListener("mousemove", onMouseMove);
-    rafId = requestAnimationFrame(animate);
 
-    const links = document.querySelectorAll("a, button, [data-cursor]");
-    links.forEach((l) => {
-      l.addEventListener("mouseenter", onMouseEnterLink);
-      l.addEventListener("mouseleave", onMouseLeaveLink);
-    });
-
-    const observer = new MutationObserver(() => {
-      const newLinks = document.querySelectorAll("a, button, [data-cursor]");
-      newLinks.forEach((l) => {
-        l.removeEventListener("mouseenter", onMouseEnterLink);
-        l.removeEventListener("mouseleave", onMouseLeaveLink);
-        l.addEventListener("mouseenter", onMouseEnterLink);
-        l.addEventListener("mouseleave", onMouseLeaveLink);
+    const attach = () => {
+      document.querySelectorAll("a, button, [data-cursor]").forEach((el) => {
+        el.removeEventListener("mouseenter", onHoverIn);
+        el.removeEventListener("mouseleave", onHoverOut);
+        el.addEventListener("mouseenter", onHoverIn);
+        el.addEventListener("mouseleave", onHoverOut);
       });
-    });
+    };
+    attach();
+
+    const observer = new MutationObserver(attach);
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       document.removeEventListener("mousemove", onMouseMove);
-      cancelAnimationFrame(rafId);
       observer.disconnect();
     };
   }, []);
 
   return (
-    <>
-      {/* dot */}
-      <div
-        ref={dotRef}
-        className="fixed top-0 left-0 z-[9999] pointer-events-none"
-        style={{
-          width: "6px",
-          height: "6px",
-          borderRadius: "50%",
-          backgroundColor: "var(--yellow)",
-          marginLeft: "-3px",
-          marginTop: "-3px",
-          willChange: "transform",
-        }}
-      />
-      {/* trailing ring */}
-      <div
-        ref={ringRef}
-        className="fixed top-0 left-0 z-[9998] pointer-events-none transition-all duration-200"
-        style={{
-          width: "32px",
-          height: "32px",
-          borderRadius: "50%",
-          border: "1.5px solid rgba(255,238,140,0.5)",
-          marginLeft: "-16px",
-          marginTop: "-16px",
-          willChange: "transform",
-        }}
-      />
-    </>
+    <div
+      ref={cursorRef}
+      className="fixed top-0 left-0 z-[9999] pointer-events-none"
+      style={{
+        willChange: "transform",
+        // CSS custom props for hover state
+        ["--c-color" as string]: "rgba(255,238,140,0.75)",
+        ["--c-scale" as string]: "1",
+        ["--c-opacity" as string]: "0.75",
+      }}
+    >
+      {/* horizontal arm */}
+      <div style={{
+        position: "absolute",
+        width: "18px",
+        height: "1.5px",
+        backgroundColor: "var(--c-color)",
+        marginLeft: "-9px",
+        marginTop: "-0.75px",
+        transform: "scaleX(var(--c-scale))",
+        transition: "transform 0.15s ease, background-color 0.15s ease",
+        boxShadow: "0 0 4px rgba(255,238,140,0.5)",
+      }} />
+      {/* vertical arm */}
+      <div style={{
+        position: "absolute",
+        width: "1.5px",
+        height: "18px",
+        backgroundColor: "var(--c-color)",
+        marginLeft: "-0.75px",
+        marginTop: "-9px",
+        transform: "scaleY(var(--c-scale))",
+        transition: "transform 0.15s ease, background-color 0.15s ease",
+        boxShadow: "0 0 4px rgba(255,238,140,0.5)",
+      }} />
+      {/* center dot */}
+      <div style={{
+        position: "absolute",
+        width: "3px",
+        height: "3px",
+        borderRadius: "50%",
+        backgroundColor: "var(--yellow)",
+        marginLeft: "-1.5px",
+        marginTop: "-1.5px",
+      }} />
+    </div>
   );
 }
