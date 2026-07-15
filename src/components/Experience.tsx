@@ -6,8 +6,8 @@ const jobs = [
   {
     company: "Ludus",
     index: "01",
-    role: "Software Engineer Intern",
-    period: "Jan 2026 – Present",
+    role: "Software Engineer",
+    period: "May 2026 – Present",
     bullets: [
       "Building and iterating on the live seating chart engine — SVG-based interactive builder with drag-and-drop seat placements and curved seating sections",
       "Designed a data-driven architecture where SVG is rendered at runtime, making the engine embeddable across any ticketing platform",

@@ -214,19 +214,6 @@ export default function LaptopScene() {
     laptop.position.y = -0.4;
     scene.add(laptop);
 
-    // ── PARTICLES ──
-    const cnt = 70;
-    const pos = new Float32Array(cnt * 3);
-    for (let i = 0; i < cnt; i++) {
-      pos[i * 3]     = (Math.random() - 0.5) * 9;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 6;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 5 - 1;
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0xf5e642, size: 0.035, transparent: true, opacity: 0.45 });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
 
     // mouse tracking
     let targetY = 0.35, targetX = 0;
@@ -253,7 +240,6 @@ export default function LaptopScene() {
       laptop.position.y = -0.4 + Math.sin(frame * 0.012) * 0.09;
       yellow.intensity = 3 + Math.sin(frame * 0.028) * 0.7;
       screenGlow.intensity = 1.0 + Math.sin(frame * 0.04) * 0.3;
-      particles.rotation.y += 0.0008;
       renderer.render(scene, camera);
     };
     tick();

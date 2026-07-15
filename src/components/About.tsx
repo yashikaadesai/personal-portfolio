@@ -95,7 +95,7 @@ export default function About() {
             className="text-2xl md:text-3xl font-semibold"
             style={{ color: "var(--white)", fontFamily: "'Times New Roman', Times, serif" }}
           >
-            about me
+            About me
           </h2>
         </div>
 
@@ -112,22 +112,20 @@ export default function About() {
           >
             <div className="space-y-6">
               <p style={{ color: "var(--muted)", lineHeight: 1.9, fontSize: "1rem" }}>
-                Hey! I&apos;m Yashika — I just graduated from{" "}
+                Hey, I&apos;m Yashika. I just graduated from{" "}
                 <span style={{ color: "var(--white)" }}>Michigan State</span>{" "}
-                with a degree in Computer Science Engineering (and somehow also
-                Computational Mathematics and German, because apparently I enjoy
-                being confused in{" "}
-                <span style={{ color: "var(--yellow)" }}>multiple languages</span>).
+                in CS, with minors in Computational Mathematics and German
+                (apparently I like being confused in{" "}
+                <span style={{ color: "var(--yellow)" }}>different languages</span>).
               </p>
               <p style={{ color: "var(--muted)", lineHeight: 1.9, fontSize: "1rem" }}>
-                I&apos;m currently building things at{" "}
-                <span style={{ color: "var(--yellow)" }}>Ludus</span> — most
-                recently a full seating chart engine that ended up winning the
-                Amazon Sigma Award, which was a nice surprise. Before that I was
-                at{" "}
-                <span style={{ color: "var(--white)" }}>Deque Systems</span>{" "}
-                working on AI tools, where I learned way more about accessibility
-                than I expected and genuinely started to care about it.
+                I&apos;m currently building cool things at{" "}
+                <span style={{ color: "var(--yellow)" }}>Ludus</span>, most
+                recently a seating chart engine for my capstone that ended up
+                winning an Amazon Sigma Award. Before that I was at{" "}
+                <span style={{ color: "var(--white)" }}>Deque</span>, where I
+                learned way more about accessibility than I expected and
+                genuinely started to care about it.
               </p>
             </div>
 
