@@ -56,7 +56,7 @@ export default function Contact() {
             opacity: 0,
             transform: "translateY(28px)",
             transition: "opacity 0.7s ease, transform 0.7s ease",
-            marginBottom: "4rem",
+            marginBottom: "7rem",
           }}
         >
           {/* section label */}
@@ -125,7 +125,7 @@ export default function Contact() {
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: "1rem",
-                padding: "1.6rem 0",
+                padding: "2.2rem 0",
                 borderTop: "1px solid var(--navy-border)",
                 color: "var(--muted)",
                 textDecoration: "none",
@@ -135,7 +135,7 @@ export default function Contact() {
                 const el = e.currentTarget as HTMLElement;
                 el.style.backgroundColor = "var(--yellow)";
                 el.style.color = "var(--navy)";
-                el.style.padding = "1.6rem 1.25rem";
+                el.style.padding = "2.2rem 1.25rem";
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget as HTMLElement;
@@ -193,7 +193,7 @@ export default function Contact() {
         <div
           className="font-mono"
           style={{
-            marginTop: "5rem",
+            marginTop: "8rem",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
