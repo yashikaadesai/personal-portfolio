@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 
 export default function About() {
   const revealRefs = useRef<HTMLDivElement[]>([]);
@@ -211,23 +212,13 @@ export default function About() {
                   willChange: "transform",
                 }}
               >
-                {/* placeholder content */}
-                <div
-                  className="w-full h-full flex flex-col items-center justify-center gap-4"
-                >
-                  <svg width="72" height="72" viewBox="0 0 80 80" fill="none" style={{ opacity: 0.2, color: "var(--white)" }}>
-                    <circle cx="40" cy="28" r="18" fill="currentColor" />
-                    <path d="M10 72c0-16.569 13.431-30 30-30s30 13.431 30 30" fill="currentColor" />
-                  </svg>
-                  <p
-                    className="font-mono text-xs text-center px-6"
-                    style={{ color: "var(--muted)", opacity: 0.45, lineHeight: 1.8 }}
-                  >
-                    your photo here
-                    <br />
-                    <span style={{ color: "var(--yellow)", opacity: 0.7 }}>&lt;Image&gt;</span>
-                  </p>
-                </div>
+                {/* headshot */}
+                <Image
+                  src="/yashika1.jpg"
+                  alt="Yashika Desai"
+                  fill
+                  style={{ objectFit: "cover", objectPosition: "center top", borderRadius: "18px" }}
+                />
 
                 {/* glare layer */}
                 <div

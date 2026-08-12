@@ -98,9 +98,9 @@ export default function Contact() {
               maxWidth: "440px",
             }}
           >
-            I recently graduated and start full-time at{" "}
-            <span style={{ color: "var(--white)" }}>Ludus</span>{" "}
-            in August. Whether it&apos;s a project, a collaboration, or just a
+            I recently graduated and am now full-time at{" "}
+            <span style={{ color: "var(--white)" }}>Ludus</span>.{" "}
+            Whether it&apos;s a project, a collaboration, or just a
             conversation — I&apos;m always happy to connect.
           </p>
         </div>

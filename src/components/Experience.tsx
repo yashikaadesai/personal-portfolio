@@ -9,11 +9,9 @@ const jobs = [
     role: "Software Engineer",
     period: "May 2026 – Present",
     bullets: [
-      "Building and iterating on the live seating chart engine — SVG-based interactive builder with drag-and-drop seat placements and curved seating sections",
-      "Designed a data-driven architecture where SVG is rendered at runtime, making the engine embeddable across any ticketing platform",
-      "Won the Amazon Sigma Award for Best Overall Project (capstone phase)",
+      "Software engineer on a Platform & Tools pod, shipping marketing-side features across a three-repo ticketing platform in Laravel, Livewire, and Alpine, and migrating legacy PHP pages into the modern app one flow at a time.",
     ],
-    stack: ["SVG", "TypeScript", "React", "Redis"],
+    stack: ["PHP", "Laravel", "Livewire", "Alpine.js", "Vue", "Blade", "Tailwind CSS", "JavaScript", "TypeScript", "MySQL", "Redis", "Vite", "Docker"],
   },
   {
     company: "Deque Systems",
