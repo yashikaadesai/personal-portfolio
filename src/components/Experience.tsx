@@ -290,7 +290,7 @@ export default function Experience() {
 
         <div
           ref={headingRef}
-          className="mb-16"
+          className="mb-24"
           style={{
             opacity: 0,
             transform: "translateY(24px)",
@@ -301,7 +301,7 @@ export default function Experience() {
             className="text-2xl md:text-3xl font-semibold"
             style={{ color: "var(--white)", fontFamily: "'Times New Roman', Times, serif" }}
           >
-            experience
+            Experience
           </h2>
         </div>
 
