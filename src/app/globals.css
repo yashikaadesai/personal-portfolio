@@ -3,28 +3,42 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #0a0f1e;
-  --navy-mid: #0d1526;
-  --navy-light: #162035;
-  --navy-border: #1e2d4a;
-  --yellow: #FFEE8C;
-  --yellow-dim: #d4c45a;
-  --yellow-pale: #fffce0;
-  --white: #e8eaf0;
-  --muted: #6b7a9e;
+  /* light, warm paper + ink, butter yellow as the only accent */
+  --bg: #FAF8F4;
+  --bg-alt: #F3F0EA;
+  --surface: #FFFFFF;
+  --border: rgba(20, 20, 20, 0.10);
+  --border-strong: rgba(20, 20, 20, 0.22);
+  --text: #151515;
+  --muted: #6F6B65;
+  --accent: #F6E27F;
+  --accent-ink: #151515;
+  --accent-wash: rgba(246, 226, 127, 0.28);
+  --shadow: rgba(20, 20, 20, 0.08);
+  --emphasis: #151515;
+}
+
+[data-theme="dark"] {
+  /* dark, deep navy, butter yellow accent */
+  --bg: #0B1220;
+  --bg-alt: #0F1829;
+  --surface: #141F35;
+  --border: rgba(160, 180, 220, 0.12);
+  --border-strong: rgba(160, 180, 220, 0.26);
+  --text: #E8EBF2;
+  --muted: #8693AD;
+  --accent: #F6E27F;
+  --accent-ink: #0B1220;
+  --accent-wash: rgba(246, 226, 127, 0.06);
+  --shadow: rgba(0, 0, 0, 0.45);
+  --emphasis: #F6E27F;
 }
 
 @theme inline {
-  --color-navy: var(--navy);
-  --color-yellow: var(--yellow);
-  --color-white-soft: var(--white);
+  --color-bg: var(--bg);
+  --color-accent: var(--accent);
+  --color-text: var(--text);
   --color-muted: var(--muted);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -32,8 +46,8 @@ html {
 }
 
 body {
-  background-color: var(--navy);
-  color: var(--white);
+  background-color: var(--bg);
+  color: var(--text);
   font-family: 'Space Grotesk', sans-serif;
   overflow-x: hidden;
   cursor: none;
@@ -44,21 +58,28 @@ body {
 }
 
 ::selection {
-  background: var(--yellow);
-  color: var(--navy);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--navy); }
-::-webkit-scrollbar-thumb { background: var(--yellow-dim); border-radius: 2px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
 
 .font-mono { font-family: 'Space Mono', monospace; }
 
-.glow-yellow {
-  filter: drop-shadow(0 0 12px rgba(255, 238, 140, 0.45));
+/* emphasised words, bold ink in light mode, butter yellow in dark mode */
+.mark {
+  color: var(--emphasis);
+  font-weight: 600;
 }
 
-/* section spacing — generous vertical room */
+/* theme switch: fade colours instead of snapping */
+body, section, nav * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* section spacing, generous vertical room */
 .section {
   padding: 120px 0;
   max-width: 1100px;

@@ -30,12 +30,12 @@ const row1: SkillIcon[] = [
 
 const row2: SkillIcon[] = [
   { icon: <SiReact />,     label: "React",    color: "#61DAFB" },
-  { icon: <SiNextdotjs />, label: "Next.js",  color: "#e8eaf0" },
+  { icon: <SiNextdotjs />, label: "Next.js",  color: "var(--text)" },
   { icon: <SiNodedotjs />, label: "Node.js",  color: "#339933" },
   { icon: <SiVuedotjs />,  label: "Vue.js",   color: "#4FC08D" },
-  { icon: <SiExpress />,   label: "Express",  color: "#e8eaf0" },
+  { icon: <SiExpress />,   label: "Express",  color: "var(--text)" },
   { icon: <SiLaravel />,   label: "Laravel",  color: "#FF2D20" },
-  { icon: <SiFlask />,     label: "Flask",    color: "#e8eaf0" },
+  { icon: <SiFlask />,     label: "Flask",    color: "var(--text)" },
   { icon: <SiFastapi />,   label: "FastAPI",  color: "#009688" },
   { icon: <SiPandas />,    label: "Pandas",   color: "#6B40A8" },
   { icon: <SiNumpy />,     label: "NumPy",    color: "#4DABCF" },
@@ -89,21 +89,19 @@ function IconRow({
           >
             <span
               className="text-4xl block transition-all duration-300"
-              style={{ color: item.color, opacity: 0.45 }}
+              style={{ color: item.color, opacity: 0.9 }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget as HTMLElement;
                 el.style.opacity = "1";
                 el.style.transform = "scale(1.35)";
-                el.style.filter = `drop-shadow(0 0 10px ${item.color}90)`;
                 const rect = el.getBoundingClientRect();
                 onShow(item.label, rect.left + rect.width / 2, rect.top);
               }}
               onMouseMove={(e) => onMove(e.clientX, e.clientY)}
               onMouseLeave={(e) => {
                 const el = e.currentTarget as HTMLElement;
-                el.style.opacity = "0.45";
+                el.style.opacity = "0.9";
                 el.style.transform = "scale(1)";
-                el.style.filter = "none";
                 onHide();
               }}
             >
@@ -148,7 +146,7 @@ export default function Skills() {
   }, []);
 
   return (
-    <section id="skills" style={{ backgroundColor: "var(--navy-mid)" }}>
+    <section id="skills" style={{ backgroundColor: "var(--bg-alt)" }}>
       {/* fixed tooltip */}
       {tooltip.visible && (
         <div
@@ -158,11 +156,10 @@ export default function Skills() {
             left: tooltip.x,
             top: tooltip.y - 44,
             transform: "translateX(-50%)",
-            backgroundColor: "var(--navy-light)",
-            border: "1px solid rgba(255,238,140,0.35)",
-            color: "var(--yellow)",
+            backgroundColor: "var(--text)",
+            color: "var(--bg)",
             whiteSpace: "nowrap",
-            boxShadow: "0 4px 16px rgba(0,0,0,0.4)",
+            boxShadow: "0 4px 16px var(--shadow)",
           }}
         >
           {tooltip.text}
@@ -180,7 +177,7 @@ export default function Skills() {
             transition: "opacity 0.6s ease, transform 0.6s ease",
           }}
         >
-          <h2 className="text-2xl md:text-3xl font-semibold" style={{ color: "var(--white)", fontFamily: "'Times New Roman', Times, serif" }}>
+          <h2 className="text-2xl md:text-3xl font-semibold" style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}>
             skills
           </h2>
         </div>
@@ -197,7 +194,7 @@ export default function Skills() {
         >
           <div>
             <p className="font-mono text-xs uppercase tracking-widest mb-8"
-              style={{ color: "var(--yellow)", opacity: 0.45 }}>
+              style={{ color: "var(--muted)" }}>
               languages
             </p>
             <IconRow items={row1} speed={28} onShow={showTooltip} onMove={moveTooltip} onHide={hideTooltip} />
@@ -205,7 +202,7 @@ export default function Skills() {
 
           <div>
             <p className="font-mono text-xs uppercase tracking-widest mb-8"
-              style={{ color: "var(--yellow)", opacity: 0.45 }}>
+              style={{ color: "var(--muted)" }}>
               frameworks & libraries
             </p>
             <IconRow items={row2} reverse speed={34} onShow={showTooltip} onMove={moveTooltip} onHide={hideTooltip} />
@@ -213,7 +210,7 @@ export default function Skills() {
 
           <div>
             <p className="font-mono text-xs uppercase tracking-widest mb-8"
-              style={{ color: "var(--yellow)", opacity: 0.45 }}>
+              style={{ color: "var(--muted)" }}>
               tools & platforms
             </p>
             <IconRow items={row3} speed={25} onShow={showTooltip} onMove={moveTooltip} onHide={hideTooltip} />

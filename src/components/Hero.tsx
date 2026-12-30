@@ -10,30 +10,17 @@ export default function Hero() {
   return (
     <section
       className="relative min-h-screen overflow-hidden"
-      style={{ backgroundColor: "var(--navy)" }}
+      style={{ backgroundColor: "var(--bg)" }}
     >
       {/* grid bg */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,238,140,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,238,140,0.025) 1px, transparent 1px)",
+            "linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* glow */}
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "30%",
-          left: "15%",
-          width: "520px",
-          height: "520px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(255,238,140,0.065) 0%, transparent 70%)",
-          filter: "blur(60px)",
-          transform: "translate(-50%, -50%)",
+          opacity: 0.5,
+          maskImage: "radial-gradient(ellipse at 30% 40%, black 0%, transparent 75%)",
         }}
       />
 
@@ -45,14 +32,13 @@ export default function Hero() {
 
             {/* label */}
             <div className="flex items-center gap-3">
-              <div style={{ width: "28px", height: "1px", backgroundColor: "var(--yellow)", opacity: 0.5 }} />
+              <div style={{ width: "28px", height: "1px", backgroundColor: "var(--muted)", opacity: 0.6 }} />
               <p
                 className="font-mono"
                 style={{
                   fontSize: "0.65rem",
                   letterSpacing: "0.2em",
-                  color: "var(--yellow)",
-                  opacity: 0.6,
+                  color: "var(--muted)",
                   textTransform: "uppercase",
                 }}
               >
@@ -69,7 +55,7 @@ export default function Hero() {
                   fontWeight: 900,
                   letterSpacing: "-0.03em",
                   color: "transparent",
-                  WebkitTextStroke: "2px rgba(255,238,140,0.85)",
+                  WebkitTextStroke: "2px var(--text)",
                 }}
               >
                 Yashika
@@ -80,7 +66,7 @@ export default function Hero() {
                   fontSize: "clamp(3.8rem, 7.5vw, 6.5rem)",
                   fontWeight: 900,
                   letterSpacing: "-0.03em",
-                  color: "var(--white)",
+                  color: "var(--text)",
                 }}
               >
                 Desai
@@ -93,15 +79,15 @@ export default function Hero() {
                 fontSize: "1rem",
                 color: "var(--muted)",
                 lineHeight: 1.9,
-                maxWidth: "360px",
+                maxWidth: "420px",
               }}
             >
-              Recently graduated from{" "}
-              <span style={{ color: "var(--white)" }}>Michigan State</span>.
-              {" "}Building things at{" "}
-              <span style={{ color: "var(--yellow)" }}>Ludus</span>.
-              {" "}I like making software that feels{" "}
-              <span style={{ color: "var(--white)" }}>alive</span>.
+              I modernize a live ticketing platform from the inside, moving{" "}
+              <span className="mark">legacy PHP</span>{" "}
+              into{" "}
+              <span className="mark">Laravel &amp; Livewire</span>{" "}
+              one flow at a
+              time, while the tickets keep selling.
             </p>
 
             {/* social icons */}
@@ -121,7 +107,7 @@ export default function Hero() {
                   style={{ color: "var(--muted)" }}
                   onMouseEnter={(e) => {
                     const el = e.currentTarget as HTMLElement;
-                    el.style.color = "var(--yellow)";
+                    el.style.color = "var(--text)";
                     el.style.transform = "translateY(-3px)";
                   }}
                   onMouseLeave={(e) => {
@@ -153,7 +139,7 @@ export default function Hero() {
         <div
           className="w-px h-12"
           style={{
-            background: "linear-gradient(to bottom, var(--yellow), transparent)",
+            background: "linear-gradient(to bottom, var(--muted), transparent)",
             animation: "pulse 2s ease-in-out infinite",
           }}
         />

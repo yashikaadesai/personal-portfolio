@@ -14,13 +14,13 @@ export default function Cursor() {
     };
 
     const onHoverIn = () => {
-      cursor.style.setProperty("--c-color", "var(--yellow)");
+      cursor.style.setProperty("--c-color", "var(--text)");
       cursor.style.setProperty("--c-scale", "1.6");
       cursor.style.setProperty("--c-opacity", "1");
     };
 
     const onHoverOut = () => {
-      cursor.style.setProperty("--c-color", "rgba(255,238,140,0.75)");
+      cursor.style.setProperty("--c-color", "var(--text)");
       cursor.style.setProperty("--c-scale", "1");
       cursor.style.setProperty("--c-opacity", "0.75");
     };
@@ -53,7 +53,7 @@ export default function Cursor() {
       style={{
         willChange: "transform",
         // CSS custom props for hover state
-        ["--c-color" as string]: "rgba(255,238,140,0.75)",
+        ["--c-color" as string]: "var(--text)",
         ["--c-scale" as string]: "1",
         ["--c-opacity" as string]: "0.75",
       }}
@@ -68,7 +68,6 @@ export default function Cursor() {
         marginTop: "-0.75px",
         transform: "scaleX(var(--c-scale))",
         transition: "transform 0.15s ease, background-color 0.15s ease",
-        boxShadow: "0 0 4px rgba(255,238,140,0.5)",
       }} />
       {/* vertical arm */}
       <div style={{
@@ -80,7 +79,6 @@ export default function Cursor() {
         marginTop: "-9px",
         transform: "scaleY(var(--c-scale))",
         transition: "transform 0.15s ease, background-color 0.15s ease",
-        boxShadow: "0 0 4px rgba(255,238,140,0.5)",
       }} />
       {/* center dot */}
       <div style={{
@@ -88,7 +86,7 @@ export default function Cursor() {
         width: "3px",
         height: "3px",
         borderRadius: "50%",
-        backgroundColor: "var(--yellow)",
+        backgroundColor: "var(--text)",
         marginLeft: "-1.5px",
         marginTop: "-1.5px",
       }} />

@@ -46,7 +46,7 @@ export default function Contact() {
   }, []);
 
   return (
-    <section id="contact" style={{ backgroundColor: "var(--navy)" }}>
+    <section id="contact" style={{ backgroundColor: "var(--bg)" }}>
       <div className="section">
 
         {/* top block */}
@@ -65,8 +65,7 @@ export default function Contact() {
             style={{
               fontSize: "0.7rem",
               letterSpacing: "0.18em",
-              color: "var(--yellow)",
-              opacity: 0.7,
+              color: "var(--muted)",
               marginBottom: "1.75rem",
               textTransform: "uppercase",
             }}
@@ -81,13 +80,13 @@ export default function Contact() {
               fontWeight: 900,
               lineHeight: 0.92,
               letterSpacing: "-0.03em",
-              color: "var(--white)",
+              color: "var(--text)",
               marginBottom: "2rem",
             }}
           >
             let&apos;s work
             <br />
-            <span style={{ color: "var(--yellow)" }}>together.</span>
+            <span className="mark">together.</span>
           </h2>
 
           <p
@@ -98,10 +97,8 @@ export default function Contact() {
               maxWidth: "440px",
             }}
           >
-            I recently graduated and am now full-time at{" "}
-            <span style={{ color: "var(--white)" }}>Ludus</span>.{" "}
-            Whether it&apos;s a project, a collaboration, or just a
-            conversation — I&apos;m always happy to connect.
+            If you&apos;re working on something interesting, or just want to
+            talk about legacy code, my inbox is open.
           </p>
         </div>
 
@@ -126,15 +123,15 @@ export default function Contact() {
                 justifyContent: "space-between",
                 gap: "1rem",
                 padding: "2.2rem 0",
-                borderTop: "1px solid var(--navy-border)",
+                borderTop: "1px solid var(--border)",
                 color: "var(--muted)",
                 textDecoration: "none",
                 transition: "background-color 0.22s ease, color 0.22s ease, padding 0.22s ease",
               }}
               onMouseEnter={(e) => {
                 const el = e.currentTarget as HTMLElement;
-                el.style.backgroundColor = "var(--yellow)";
-                el.style.color = "var(--navy)";
+                el.style.backgroundColor = "var(--accent)";
+                el.style.color = "var(--accent-ink)";
                 el.style.padding = "2.2rem 1.25rem";
               }}
               onMouseLeave={(e) => {
@@ -186,7 +183,7 @@ export default function Contact() {
           ))}
 
           {/* closing border */}
-          <div style={{ height: "1px", backgroundColor: "var(--navy-border)" }} />
+          <div style={{ height: "1px", backgroundColor: "var(--border)" }} />
         </div>
 
         {/* footer */}

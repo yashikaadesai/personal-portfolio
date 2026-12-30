@@ -7,9 +7,9 @@ const jobs = [
     company: "Ludus",
     index: "01",
     role: "Software Engineer",
-    period: "May 2026 – Present",
+    period: "May 2026 - Present",
     bullets: [
-      "Software engineer on a Platform & Tools pod, shipping marketing-side features across a three-repo ticketing platform in Laravel, Livewire, and Alpine, and migrating legacy PHP pages into the modern app one flow at a time.",
+      "I ship marketing features on a ticketing platform that's split across three repos (Laravel, Livewire, Alpine), and move legacy PHP pages into the modern app one flow at a time.",
     ],
     stack: ["PHP", "Laravel", "Livewire", "Alpine.js", "Vue", "Blade", "Tailwind CSS", "JavaScript", "TypeScript", "MySQL", "Redis", "Vite", "Docker"],
   },
@@ -17,11 +17,11 @@ const jobs = [
     company: "Deque Systems",
     index: "02",
     role: "Software Development Intern",
-    period: "June 2025 – Nov 2025",
+    period: "June 2025 - Nov 2025",
     bullets: [
-      "Built an AI monitoring tool integrating Salesforce and Mavenlink APIs via OAuth2 — enhanced project visibility by 65%+ with real-time analytics and automated status tracking",
-      "Developed an HR assistant using ChromaDB vector embeddings and the Claude API, cutting query resolution time by 80% — currently in active use by the Deque team",
-      "Ensured WCAG compliance on both tools so accessibility consultants using screen readers could navigate the dashboard end to end",
+      "Built an AI monitoring tool that pulls from the Salesforce and Mavenlink APIs over OAuth2, with real-time analytics and automatic status tracking. Project visibility went up 65%+.",
+      "Built an HR assistant on ChromaDB embeddings and the Claude API. It cut query resolution time by 80%, and the Deque team still uses it.",
+      "Made both tools WCAG compliant so accessibility consultants using screen readers could get through the whole dashboard.",
     ],
     stack: ["Python", "Flask", "ChromaDB", "Claude API", "OAuth2", "WCAG"],
   },
@@ -70,8 +70,8 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
             inset: 0,
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
-            background: "linear-gradient(145deg, var(--navy-light) 0%, var(--navy) 100%)",
-            border: "1px solid rgba(255,238,140,0.18)",
+            background: "var(--surface)",
+            border: "1px solid var(--border)",
             borderRadius: "16px",
             padding: "2.5rem",
             display: "flex",
@@ -89,7 +89,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
               fontSize: "9rem",
               fontWeight: 900,
               lineHeight: 1,
-              color: "var(--yellow)",
+              color: "var(--text)",
               opacity: 0.04,
               fontFamily: "'Times New Roman', Times, serif",
               userSelect: "none",
@@ -106,7 +106,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
               inset: 0,
               borderRadius: "16px",
               pointerEvents: "none",
-              background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,238,140,${glare.opacity}) 0%, transparent 60%)`,
+              background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(128,128,128,${glare.opacity * 0.6}) 0%, transparent 60%)`,
               transition: "background 0.1s ease",
             }}
           />
@@ -117,8 +117,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
               style={{
                 fontFamily: "var(--font-mono, monospace)",
                 fontSize: "0.7rem",
-                color: "var(--yellow)",
-                opacity: 0.7,
+                color: "var(--muted)",
                 letterSpacing: "0.12em",
               }}
             >
@@ -129,7 +128,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
                 fontFamily: "var(--font-mono, monospace)",
                 fontSize: "0.65rem",
                 color: "var(--muted)",
-                opacity: 0.5,
+                opacity: 0.7,
               }}
             >
               hover to flip →
@@ -142,7 +141,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
               style={{
                 fontSize: "clamp(2rem, 4vw, 2.8rem)",
                 fontWeight: 800,
-                color: "var(--white)",
+                color: "var(--text)",
                 lineHeight: 1.05,
                 marginBottom: "1rem",
                 letterSpacing: "-0.02em",
@@ -154,7 +153,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
               style={{
                 fontFamily: "var(--font-mono, monospace)",
                 fontSize: "0.75rem",
-                color: "var(--yellow)",
+                color: "var(--text)",
                 marginBottom: "0.3rem",
               }}
             >
@@ -180,10 +179,9 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
                   fontFamily: "var(--font-mono, monospace)",
                   fontSize: "0.65rem",
                   padding: "0.25rem 0.65rem",
-                  border: "1px solid rgba(255,238,140,0.22)",
-                  color: "var(--yellow)",
+                  border: "1px solid var(--border)",
+                  color: "var(--muted)",
                   borderRadius: "4px",
-                  backgroundColor: "rgba(255,238,140,0.05)",
                 }}
               >
                 {t}
@@ -200,8 +198,8 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
-            background: "linear-gradient(145deg, rgba(255,238,140,0.06) 0%, var(--navy-light) 100%)",
-            border: "1px solid rgba(255,238,140,0.35)",
+            background: "var(--surface)",
+            border: "1px solid var(--border-strong)",
             borderRadius: "16px",
             padding: "2.5rem",
             display: "flex",
@@ -216,8 +214,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
               style={{
                 fontFamily: "var(--font-mono, monospace)",
                 fontSize: "0.7rem",
-                color: "var(--yellow)",
-                opacity: 0.7,
+                color: "var(--muted)",
               }}
             >
               {job.company.toUpperCase()}
@@ -225,8 +222,8 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
             <div
               style={{
                 width: "28px",
-                height: "1px",
-                backgroundColor: "rgba(255,238,140,0.3)",
+                height: "3px",
+                backgroundColor: "var(--accent)",
               }}
             />
           </div>
@@ -237,7 +234,7 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
               <div key={i} style={{ display: "flex", gap: "0.85rem" }}>
                 <span
                   style={{
-                    color: "var(--yellow)",
+                    color: "var(--muted)",
                     fontSize: "0.65rem",
                     marginTop: "0.35rem",
                     flexShrink: 0,
@@ -249,7 +246,8 @@ function FlipCard({ job }: { job: typeof jobs[0] }) {
                   style={{
                     fontSize: "0.82rem",
                     lineHeight: 1.75,
-                    color: "var(--muted)",
+                    color: "var(--text)",
+                    opacity: 0.8,
                   }}
                 >
                   {b}
@@ -285,7 +283,7 @@ export default function Experience() {
   }, []);
 
   return (
-    <section id="experience" style={{ backgroundColor: "var(--navy-mid)" }}>
+    <section id="experience" style={{ backgroundColor: "var(--bg-alt)" }}>
       <div className="section">
 
         <div
@@ -299,7 +297,7 @@ export default function Experience() {
         >
           <h2
             className="text-2xl md:text-3xl font-semibold"
-            style={{ color: "var(--white)", fontFamily: "'Times New Roman', Times, serif" }}
+            style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}
           >
             Experience
           </h2>

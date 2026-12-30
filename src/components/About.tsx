@@ -44,12 +44,12 @@ export default function About() {
 
     const onMove = (e: MouseEvent) => {
       const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;   // 0–1
-      const y = (e.clientY - rect.top) / rect.height;    // 0–1
+      const x = (e.clientX - rect.left) / rect.width;   // 0 to 1
+      const y = (e.clientY - rect.top) / rect.height;    // 0 to 1
       const rotX = (0.5 - y) * 28;
       const rotY = (x - 0.5) * 28;
       card.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale3d(1.04,1.04,1.04)`;
-      glare.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255,238,140,0.18) 0%, transparent 55%)`;
+      glare.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255,255,255,0.22) 0%, transparent 55%)`;
     };
 
     const onLeave = () => {
@@ -94,7 +94,7 @@ export default function About() {
         >
           <h2
             className="text-2xl md:text-3xl font-semibold"
-            style={{ color: "var(--white)", fontFamily: "'Times New Roman', Times, serif" }}
+            style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}
           >
             About me
           </h2>
@@ -113,20 +113,18 @@ export default function About() {
           >
             <div className="space-y-6">
               <p style={{ color: "var(--muted)", lineHeight: 1.9, fontSize: "1rem" }}>
-                Hey, I&apos;m Yashika. I just graduated from{" "}
-                <span style={{ color: "var(--white)" }}>Michigan State</span>{" "}
-                in CS, with minors in Computational Mathematics and German
-                (apparently I like being confused in{" "}
-                <span style={{ color: "var(--yellow)" }}>different languages</span>).
+                Hey, I&apos;m Yashika. I&apos;m a software engineer at{" "}
+                <span className="mark">Ludus</span>, where I ship marketing
+                features and migrate legacy PHP pages into the modern Laravel app. It&apos;s the kind of work where
+                success means nobody notices anything changed, except that it got
+                faster and easier to build on.
               </p>
               <p style={{ color: "var(--muted)", lineHeight: 1.9, fontSize: "1rem" }}>
-                I&apos;m currently building cool things at{" "}
-                <span style={{ color: "var(--yellow)" }}>Ludus</span>, most
-                recently a seating chart engine for my capstone that ended up
-                winning an Amazon Sigma Award. Before that I was at{" "}
-                <span style={{ color: "var(--white)" }}>Deque</span>, where I
-                learned way more about accessibility than I expected and
-                genuinely started to care about it.
+                Before that, I built a seating chart engine for Ludus that won an{" "}
+                <span className="mark">Amazon Sigma Award</span>, and interned at{" "}
+                <span style={{ color: "var(--text)" }}>Deque</span>, where I
+                learned way more about accessibility than I expected and genuinely
+                started to care about it.
               </p>
             </div>
 
@@ -138,7 +136,7 @@ export default function About() {
                 { num: "★", label: "Amazon Sigma Award" },
               ].map((s) => (
                 <div key={s.label}>
-                  <div className="text-3xl font-bold mb-1" style={{ color: "var(--yellow)" }}>
+                  <div className="text-3xl font-bold mb-1" style={{ color: "var(--text)" }}>
                     {s.num}
                   </div>
                   <div className="font-mono text-xs" style={{ color: "var(--muted)" }}>
@@ -159,42 +157,29 @@ export default function About() {
               transition: "opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s",
             }}
           >
-            {/* float wrapper — handles vertical float animation */}
+            {/* float wrapper, handles vertical float animation */}
             <div ref={floatWrapRef} className="photo-float relative" style={{ width: "280px", height: "340px" }}>
 
-              {/* spinning ring 1 — forward */}
+              {/* spinning ring 1, forward */}
               <div
                 className="absolute pointer-events-none"
                 style={{
                   inset: "-14px",
                   borderRadius: "30px",
-                  border: "1.5px dashed rgba(255,238,140,0.22)",
+                  border: "1px dashed var(--border-strong)",
                   animation: "spin-ring 14s linear infinite",
                   zIndex: 0,
                 }}
               />
 
-              {/* spinning ring 2 — reverse, slightly closer */}
+              {/* spinning ring 2, reverse, slightly closer */}
               <div
                 className="absolute pointer-events-none"
                 style={{
                   inset: "-6px",
                   borderRadius: "24px",
-                  border: "1px solid rgba(255,238,140,0.1)",
+                  border: "1px solid var(--border)",
                   animation: "spin-ring-rev 9s linear infinite",
-                  zIndex: 0,
-                }}
-              />
-
-              {/* ambient glow */}
-              <div
-                className="absolute pointer-events-none"
-                style={{
-                  inset: "0",
-                  borderRadius: "20px",
-                  background: "radial-gradient(ellipse at 50% 80%, rgba(255,238,140,0.12) 0%, transparent 65%)",
-                  filter: "blur(20px)",
-                  transform: "scale(1.3)",
                   zIndex: 0,
                 }}
               />
@@ -205,9 +190,9 @@ export default function About() {
                 className="relative z-10 w-full h-full overflow-hidden"
                 style={{
                   borderRadius: "18px",
-                  border: "1.5px solid rgba(255,238,140,0.2)",
-                  background: "linear-gradient(160deg, var(--navy-light) 0%, var(--navy-mid) 100%)",
-                  boxShadow: "0 28px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,238,140,0.07)",
+                  border: "1px solid var(--border)",
+                  background: "var(--surface)",
+                  boxShadow: "0 28px 60px var(--shadow)",
                   transformStyle: "preserve-3d",
                   willChange: "transform",
                 }}
@@ -225,15 +210,6 @@ export default function About() {
                   ref={glareRef}
                   className="absolute inset-0 pointer-events-none transition-all duration-100"
                   style={{ borderRadius: "18px" }}
-                />
-
-                {/* top shine */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: "linear-gradient(160deg, rgba(255,238,140,0.05) 0%, transparent 40%)",
-                    borderRadius: "18px",
-                  }}
                 />
               </div>
             </div>

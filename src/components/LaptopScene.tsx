@@ -3,6 +3,13 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
+// editor palette, greys with butter yellow for strings, so the screen matches the site
+const KW = "#edebe6";
+const ID = "#b9b5ae";
+const PUNC = "#7d7a74";
+const STR = "#f6e27f";
+const COMMENT = "#55534f";
+
 function buildCodeCanvas(): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = 640;
@@ -10,15 +17,15 @@ function buildCodeCanvas(): HTMLCanvasElement {
   const ctx = canvas.getContext("2d")!;
 
   // editor background
-  ctx.fillStyle = "#0d1117";
+  ctx.fillStyle = "#121212";
   ctx.fillRect(0, 0, 640, 400);
 
   // top chrome bar
-  ctx.fillStyle = "#161b22";
+  ctx.fillStyle = "#1b1b1b";
   ctx.fillRect(0, 0, 640, 30);
 
   // traffic-light dots
-  [["#ff5f57", 16], ["#ffbd2e", 36], ["#28ca41", 56]].forEach(([color, x]) => {
+  [["#3a3a3a", 16], ["#3a3a3a", 36], ["#3a3a3a", 56]].forEach(([color, x]) => {
     ctx.beginPath();
     ctx.arc(x as number, 15, 5, 0, Math.PI * 2);
     ctx.fillStyle = color as string;
@@ -27,7 +34,7 @@ function buildCodeCanvas(): HTMLCanvasElement {
 
   // file tab
   ctx.font = "11px 'Courier New', monospace";
-  ctx.fillStyle = "#8b949e";
+  ctx.fillStyle = "#7d7a74";
   ctx.textAlign = "center";
   ctx.fillText("portfolio.tsx", 320, 20);
   ctx.textAlign = "left";
@@ -44,71 +51,71 @@ function buildCodeCanvas(): HTMLCanvasElement {
   }
 
   function lineNum(n: number) {
-    ctx.fillStyle = "#3d4451";
+    ctx.fillStyle = "#3a3936";
     ctx.fillText(String(n).padStart(2, " "), 10, y);
   }
 
   // line 1
-  lineNum(1); token("// yashika.desai", "#5c6370", 38); y += LH;
+  lineNum(1); token("// yashika.desai", COMMENT, 38); y += LH;
   // line 2
   lineNum(2); y += LH;
   // line 3
   lineNum(3); {
     let x = 38;
-    x += token("const ", "#c792ea", x);
-    x += token("stack", "#82aaff", x);
-    x += token(" = [", "#abb2bf", x);
+    x += token("const ", KW, x);
+    x += token("stack", ID, x);
+    x += token(" = [", PUNC, x);
   } y += LH;
   // line 4
-  lineNum(4); token("  'TypeScript',", "#c3e88d", 38); y += LH;
+  lineNum(4); token("  'TypeScript',", STR, 38); y += LH;
   // line 5
-  lineNum(5); token("  'React', 'Python',", "#c3e88d", 38); y += LH;
+  lineNum(5); token("  'React', 'Python',", STR, 38); y += LH;
   // line 6
-  lineNum(6); token("]", "#abb2bf", 38); y += LH;
+  lineNum(6); token("]", PUNC, 38); y += LH;
   // line 7
   lineNum(7); y += LH;
   // line 8
   lineNum(8); {
     let x = 38;
-    x += token("export ", "#c792ea", x);
-    x += token("const ", "#c792ea", x);
-    x += token("work", "#82aaff", x);
-    x += token(" = {", "#abb2bf", x);
+    x += token("export ", KW, x);
+    x += token("const ", KW, x);
+    x += token("work", ID, x);
+    x += token(" = {", PUNC, x);
   } y += LH;
   // line 9
   lineNum(9); {
     let x = 38;
-    x += token("  current: ", "#abb2bf", x);
-    x += token("'Ludus'", "#c3e88d", x);
-    token(",", "#abb2bf", x);
+    x += token("  current: ", PUNC, x);
+    x += token("'Ludus'", STR, x);
+    token(",", PUNC, x);
   } y += LH;
   // line 10
   lineNum(10); {
     let x = 38;
-    x += token("  award: ", "#abb2bf", x);
-    token("'Amazon Sigma Award'", "#c3e88d", x);
+    x += token("  award: ", PUNC, x);
+    token("'Amazon Sigma Award'", STR, x);
   } y += LH;
   // line 11
-  lineNum(11); token("}", "#abb2bf", 38); y += LH;
+  lineNum(11); token("}", PUNC, 38); y += LH;
   // line 12
   lineNum(12); y += LH;
   // line 13
   lineNum(13); {
     let x = 38;
-    x += token("function ", "#82aaff", x);
-    x += token("Portfolio", "#ffcb6b", x);
-    token("() {", "#abb2bf", x);
+    x += token("function ", ID, x);
+    x += token("Portfolio", ID, x);
+    token("() {", PUNC, x);
   } y += LH;
   // line 14
   lineNum(14); {
     let x = 38;
-    x += token("  return ", "#c792ea", x);
-    token("<App />", "#f07178", x);
+    x += token("  return ", KW, x);
+    token("<App />", KW, x);
   } y += LH;
   // line 15
-  lineNum(15); token("}", "#abb2bf", 38); y += LH;
+  lineNum(15); token("}", PUNC, 38); y += LH;
   // cursor blink (static)
-  ctx.fillStyle = "rgba(245,230,66,0.85)";
+  ctx.fillStyle = STR;
   ctx.fillRect(38, y - 17, 8, 16);
 
   return canvas;
@@ -135,30 +142,48 @@ export default function LaptopScene() {
     camera.position.set(0, 1.1, 5.2);
     camera.lookAt(0, 0.3, 0);
 
-    // lights
-    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
-    const yellow = new THREE.PointLight(0xf5e642, 3.5, 10);
-    yellow.position.set(2.5, 2.5, 2);
-    scene.add(yellow);
-    const blue = new THREE.PointLight(0x3a6cf4, 2, 10);
-    blue.position.set(-2.5, 1, 1);
-    scene.add(blue);
+    // lights, neutral key/fill; intensities are set per theme in applyTheme()
+    const ambient = new THREE.AmbientLight(0xffffff, 1);
+    scene.add(ambient);
+    const keyLight = new THREE.PointLight(0xfff6e0, 4, 10);
+    keyLight.position.set(2.5, 2.5, 2);
+    scene.add(keyLight);
+    const fill = new THREE.PointLight(0xffffff, 1.5, 10);
+    fill.position.set(-2.5, 1, 1);
+    scene.add(fill);
     const rim = new THREE.DirectionalLight(0xffffff, 0.5);
     rim.position.set(0, 4, -3);
     scene.add(rim);
     // screen glow light
-    const screenGlow = new THREE.PointLight(0x82aaff, 1.2, 4);
+    const screenGlow = new THREE.PointLight(0xffffff, 0.6, 4);
     screenGlow.position.set(0, 1.2, 0.8);
     scene.add(screenGlow);
 
     // materials
-    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0d1526, metalness: 0.88, roughness: 0.18 });
-    const keyMat  = new THREE.MeshStandardMaterial({ color: 0x1a2a44, metalness: 0.5,  roughness: 0.6  });
-    const padMat  = new THREE.MeshStandardMaterial({ color: 0x162035, metalness: 0.7,  roughness: 0.3  });
+    const bodyMat = new THREE.MeshStandardMaterial();
+    const keyMat  = new THREE.MeshStandardMaterial({ metalness: 0.4, roughness: 0.7 });
+    const padMat  = new THREE.MeshStandardMaterial({ metalness: 0.5, roughness: 0.4 });
+
+    // graphite laptop on the light theme, navy metal on the dark one
+    let keyBase = 4;
+    const applyTheme = () => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      bodyMat.color.setHex(isDark ? 0x16233d : 0x2c2a28);
+      bodyMat.metalness = isDark ? 0.85 : 0.6;
+      bodyMat.roughness = isDark ? 0.22 : 0.35;
+      keyMat.color.setHex(isDark ? 0x0d1628 : 0x141312);
+      padMat.color.setHex(isDark ? 0x1b2a47 : 0x3a3734);
+      ambient.intensity = isDark ? 0.6 : 1.1;
+      keyBase = isDark ? 3.5 : 4;
+    };
+    applyTheme();
+    const themeObserver = new MutationObserver(applyTheme);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     // canvas texture for screen
     const codeCanvas = buildCodeCanvas();
     const codeTex = new THREE.CanvasTexture(codeCanvas);
+    codeTex.colorSpace = THREE.SRGBColorSpace;
     const screenMat = new THREE.MeshBasicMaterial({ map: codeTex });
 
     const laptop = new THREE.Group();
@@ -181,7 +206,7 @@ export default function LaptopScene() {
     pad.position.set(0, 0.065, -0.42);
     laptop.add(pad);
 
-    // ── LID (pivot at hinge — back-top of base) ──
+    // ── LID (pivot at hinge, back-top of base) ──
     const LID_H = 1.92;
     const LID_W = 3.0;
     const LID_D = 0.065;
@@ -190,7 +215,7 @@ export default function LaptopScene() {
     lidPivot.position.set(0, 0.055, -1.0); // hinge: back edge, top surface
     laptop.add(lidPivot);
 
-    // Lid back shell — extends upward from pivot (center at half height)
+    // Lid back shell, extends upward from pivot (center at half height)
     const lidBack = new THREE.Mesh(new THREE.BoxGeometry(LID_W, LID_H, LID_D), bodyMat);
     lidBack.position.set(0, LID_H / 2, 0);
     lidPivot.add(lidBack);
@@ -238,14 +263,15 @@ export default function LaptopScene() {
       laptop.rotation.y += (targetY - laptop.rotation.y) * 0.04;
       laptop.rotation.x += (targetX - laptop.rotation.x) * 0.04;
       laptop.position.y = -0.4 + Math.sin(frame * 0.012) * 0.09;
-      yellow.intensity = 3 + Math.sin(frame * 0.028) * 0.7;
-      screenGlow.intensity = 1.0 + Math.sin(frame * 0.04) * 0.3;
+      keyLight.intensity = keyBase + Math.sin(frame * 0.028) * 0.4;
+      screenGlow.intensity = 0.6 + Math.sin(frame * 0.04) * 0.15;
       renderer.render(scene, camera);
     };
     tick();
 
     return () => {
       cancelAnimationFrame(animId);
+      themeObserver.disconnect();
       window.removeEventListener("mousemove", onMouse);
       window.removeEventListener("resize", onResize);
       renderer.dispose();
