@@ -176,7 +176,7 @@ export default function About() {
               >
                 {/* headshot */}
                 <Image
-                  src="/yashika1.jpg"
+                  src={`${process.env.NEXT_PUBLIC_BASE_PATH}/yashika1.JPG`}
                   alt="Yashika Desai"
                   fill
                   style={{ objectFit: "cover", objectPosition: "center top", borderRadius: "18px" }}
