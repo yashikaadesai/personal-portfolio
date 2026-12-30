@@ -46,6 +46,7 @@ const hobbies = [
 export default function OffHours() {
   const headingRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const outroRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -59,7 +60,7 @@ export default function OffHours() {
       },
       { threshold: 0.08 }
     );
-    [headingRef, gridRef].forEach((r) => r.current && observer.observe(r.current));
+    [headingRef, gridRef, outroRef].forEach((r) => r.current && observer.observe(r.current));
     return () => observer.disconnect();
   }, []);
 
@@ -149,6 +150,27 @@ export default function OffHours() {
             </div>
           ))}
         </div>
+
+        {/* closing line for the personal side of the site */}
+        <p
+          ref={outroRef}
+          style={{
+            marginTop: "3.5rem",
+            maxWidth: "620px",
+            fontSize: "1rem",
+            lineHeight: 1.8,
+            color: "var(--muted)",
+            opacity: 0,
+            transform: "translateY(20px)",
+            transition: "opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s",
+          }}
+        >
+          There&apos;s obviously more to my life than what I feel comfortable
+          sharing here, but that&apos;s the gist of my background and interests.
+          At the end of the day, I&apos;m just a{" "}
+          <span className="mark">Real Human Bean</span> who enjoys doing Real
+          Human Things.
+        </p>
 
       </div>
     </section>

@@ -91,7 +91,7 @@ export default function Nav() {
           </ul>
         </div>
 
-        {/* theme toggle + resume, right */}
+        {/* theme toggle, right */}
         <div className="flex items-center gap-3 relative z-10">
         <button
           type="button"
@@ -109,29 +109,6 @@ export default function Nav() {
         >
           {theme === "dark" ? <HiOutlineSun size={16} /> : <HiOutlineMoon size={16} />}
         </button>
-        <a
-          href="/YashikaDesai-resume-2026.pdf"
-          target="_blank"
-          className="font-mono text-xs px-4 py-2 transition-all duration-200"
-          style={{
-            border: "1px solid var(--text)",
-            color: "var(--text)",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor =
-              "var(--accent)";
-            (e.currentTarget as HTMLElement).style.borderColor = "var(--accent)";
-            (e.currentTarget as HTMLElement).style.color = "var(--accent-ink)";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor =
-              "transparent";
-            (e.currentTarget as HTMLElement).style.borderColor = "var(--text)";
-            (e.currentTarget as HTMLElement).style.color = "var(--text)";
-          }}
-        >
-          resume
-        </a>
         </div>
 
       </div>

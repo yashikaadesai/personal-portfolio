@@ -1,27 +1,29 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import SeatMap, { TIERS } from "./SeatMap";
 
-const projects = [
+const featured = {
+  title: "Ludus Seating Chart Engine",
+  description:
+    "An embeddable seating chart engine for live event ticketing, rendered as SVG at runtime. You can drag seats around and build curved sections, and Redis locks seats in real time so two people can't grab the same one.",
+  stack: ["Vue", "TypeScript", "SVG", "Redis"],
+  highlight: "★ Amazon Sigma Award, Best Overall Project",
+};
+
+const projects: {
+  title: string;
+  subtitle?: string;
+  description: string;
+  stack: string[];
+  highlight: string | null;
+}[] = [
   {
-    title: "Ludus Seating Chart Engine",
+    title: "Signal & Handbook",
+    subtitle: "internal tools at Deque",
     description:
-      "An embeddable seating chart engine for live event ticketing, rendered as SVG at runtime. You can drag seats around and build curved sections, and Redis locks seats in real time so two people can't grab the same one.",
-    stack: ["TypeScript", "React", "SVG", "Redis"],
-    highlight: "★ Amazon Sigma Award, Best Overall Project",
-  },
-  {
-    title: "AI HR Assistant",
-    description:
-      "A RAG-based HR assistant built on ChromaDB and the Claude API, running as a Flask service. It cut query resolution time by 80% and is still in use at Deque.",
-    stack: ["Python", "Flask", "ChromaDB", "Claude API"],
-    highlight: null,
-  },
-  {
-    title: "AI Project Monitoring Dashboard",
-    description:
-      "Pulls Salesforce and Mavenlink data over OAuth2 into one dashboard with real-time project analytics and automatic status tracking. Built so consultants using screen readers could use it end to end. Project visibility went up 65%+.",
-    stack: ["Python", "OAuth2", "Salesforce API", "WCAG"],
+      "Two AI tools I built at Deque. Signal pulls Salesforce and Mavenlink data over OAuth2 into one dashboard that shows how every project is doing, and project visibility went up 65%+. Handbook answers HR questions in plain English using ChromaDB and the Claude API, and cut resolution time by 80%. Both are WCAG compliant, so consultants using screen readers can use them end to end.",
+    stack: ["Python", "Flask", "ChromaDB", "Claude API", "OAuth2"],
     highlight: null,
   },
   {
@@ -84,6 +86,85 @@ export default function Projects() {
             transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
           }}
         >
+          {/* featured project */}
+          <article
+            className="grid md:grid-cols-[1fr_1.1fr] items-center gap-10"
+            style={{
+              border: "1px solid var(--border)",
+              borderRadius: "18px",
+              backgroundColor: "var(--surface)",
+              padding: "clamp(1.5rem, 3vw, 2.5rem)",
+              marginBottom: "3rem",
+            }}
+          >
+            <div>
+              <span className="font-mono" style={{ fontSize: "0.72rem", color: "var(--muted)" }}>
+                01 · featured
+              </span>
+              <h3
+                style={{
+                  fontSize: "clamp(1.5rem, 3vw, 2.1rem)",
+                  fontWeight: 800,
+                  letterSpacing: "-0.02em",
+                  lineHeight: 1.1,
+                  color: "var(--text)",
+                  margin: "0.9rem 0 0.8rem",
+                }}
+              >
+                {featured.title}
+              </h3>
+              <p className="font-mono" style={{ fontSize: "0.72rem", color: "var(--text)", marginBottom: "1rem" }}>
+                {featured.highlight}
+              </p>
+              <p style={{ fontSize: "0.92rem", lineHeight: 1.8, color: "var(--muted)", marginBottom: "1.5rem" }}>
+                {featured.description}
+              </p>
+              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                {featured.stack.map((t) => (
+                  <span
+                    key={t}
+                    className="font-mono"
+                    style={{
+                      fontSize: "0.65rem",
+                      color: "var(--muted)",
+                      padding: "0.2rem 0.55rem",
+                      border: "1px solid var(--border)",
+                      borderRadius: "3px",
+                    }}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <figure
+              style={{
+                backgroundColor: "var(--bg-alt)",
+                border: "1px solid var(--border)",
+                borderRadius: "12px",
+                padding: "1.25rem 1.25rem 0.9rem",
+              }}
+            >
+              <SeatMap />
+              <figcaption
+                className="font-mono flex items-center justify-center gap-5"
+                style={{ fontSize: "0.6rem", color: "var(--muted)", marginTop: "0.6rem" }}
+              >
+                {[
+                  ...TIERS.map((t) => ({ label: t.price, style: { backgroundColor: t.color } })),
+                  { label: "held", style: { backgroundColor: "var(--accent)", border: "1px solid var(--text)" } },
+                  { label: "sold", style: { border: "1px solid var(--border-strong)" } },
+                ].map((l) => (
+                  <span key={l.label} className="flex items-center gap-1.5">
+                    <span style={{ width: 8, height: 8, borderRadius: 2, display: "inline-block", ...l.style }} />
+                    {l.label}
+                  </span>
+                ))}
+              </figcaption>
+            </figure>
+          </article>
+
           {/* top border */}
           <div style={{ height: "1px", backgroundColor: "var(--border)", marginBottom: 0 }} />
 
@@ -123,7 +204,7 @@ export default function Projects() {
                       transition: "color 0.2s ease",
                     }}
                   >
-                    {String(i + 1).padStart(2, "0")}
+                    {String(i + 2).padStart(2, "0")}
                   </span>
 
                   {/* title */}
@@ -138,6 +219,14 @@ export default function Projects() {
                     }}
                   >
                     {p.title}
+                    {p.subtitle && (
+                      <span
+                        className="font-mono"
+                        style={{ fontSize: "0.68rem", fontWeight: 400, color: "var(--muted)", marginLeft: "0.75rem", letterSpacing: 0 }}
+                      >
+                        {p.subtitle}
+                      </span>
+                    )}
                   </h3>
 
                   {/* stack, right side */}
@@ -177,7 +266,7 @@ export default function Projects() {
                 <div
                   style={{
                     overflow: "hidden",
-                    maxHeight: isActive ? "160px" : "0px",
+                    maxHeight: isActive ? "240px" : "0px",
                     transition: "max-height 0.35s cubic-bezier(0.23, 1, 0.32, 1)",
                   }}
                 >

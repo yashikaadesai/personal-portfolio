@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
+import { SiGmail } from "react-icons/si";
 
 const LaptopScene = dynamic(() => import("./LaptopScene"), { ssr: false });
 
@@ -93,9 +93,10 @@ export default function Hero() {
             {/* social icons */}
             <div className="flex items-center gap-6">
               {[
-                { label: "GitHub",   href: "https://github.com/yashikaadesai",       icon: <FaGithub size={20} />     },
-                { label: "LinkedIn", href: "https://linkedin.com/in/yashikadesai",    icon: <FaLinkedinIn size={20} /> },
-                { label: "Email",    href: "mailto:desaiyashika14@gmail.com",          icon: <HiOutlineMail size={22} /> },
+                // brand colours; GitHub's mark is black, so it follows the text colour to stay visible in dark mode
+                { label: "GitHub",   href: "https://github.com/yashikaadesai",    color: "var(--text)", icon: <FaGithub size={21} />     },
+                { label: "LinkedIn", href: "https://linkedin.com/in/yashikadesai", color: "#0A66C2",     icon: <FaLinkedinIn size={21} /> },
+                { label: "Email",    href: "mailto:desaiyashika14@gmail.com",       color: "#EA4335",     icon: <SiGmail size={21} />      },
               ].map((s) => (
                 <a
                   key={s.label}
@@ -104,16 +105,12 @@ export default function Hero() {
                   rel="noreferrer"
                   aria-label={s.label}
                   className="transition-all duration-200"
-                  style={{ color: "var(--muted)" }}
+                  style={{ color: s.color }}
                   onMouseEnter={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.color = "var(--text)";
-                    el.style.transform = "translateY(-3px)";
+                    (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)";
                   }}
                   onMouseLeave={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.color = "var(--muted)";
-                    el.style.transform = "translateY(0)";
+                    (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
                   }}
                 >
                   {s.icon}
