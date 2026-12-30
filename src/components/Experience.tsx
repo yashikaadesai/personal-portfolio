@@ -87,12 +87,7 @@ export default function Experience() {
             transition: "opacity 0.6s ease, transform 0.6s ease",
           }}
         >
-          <h2
-            className="text-2xl md:text-3xl font-semibold"
-            style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}
-          >
-            Experience
-          </h2>
+          <h2 className="section-title">Where I&apos;ve worked</h2>
         </div>
 
         <div ref={logRef} className="font-mono" style={{ maxWidth: "820px" }}>

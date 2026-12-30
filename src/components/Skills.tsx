@@ -1,129 +1,51 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  SiPython, SiTypescript, SiJavascript, SiCplusplus, SiPhp,
-  SiGnubash, SiHtml5, SiCss,
-  SiReact, SiNextdotjs, SiNodedotjs, SiVuedotjs, SiExpress,
-  SiLaravel, SiFlask, SiFastapi, SiPandas, SiNumpy,
-  SiGit, SiDocker, SiRedis, SiPostgresql, SiMysql,
-  SiGooglecloud, SiLinux,
-} from "react-icons/si";
-import { FaJava, FaDatabase } from "react-icons/fa";
-import { VscTerminalBash } from "react-icons/vsc";
+import { useEffect, useRef } from "react";
 
-type SkillIcon = { icon: React.ReactNode; label: string; color: string };
-
-const row1: SkillIcon[] = [
-  { icon: <SiPython />,        label: "Python",     color: "#3776AB" },
-  { icon: <SiTypescript />,    label: "TypeScript",  color: "#3178C6" },
-  { icon: <SiJavascript />,    label: "JavaScript",  color: "#F7DF1E" },
-  { icon: <SiCplusplus />,     label: "C++",         color: "#00599C" },
-  { icon: <FaJava />,          label: "Java",        color: "#007396" },
-  { icon: <SiPhp />,           label: "PHP",         color: "#8993BE" },
-  { icon: <SiGnubash />,       label: "Bash",        color: "#4EAA25" },
-  { icon: <SiHtml5 />,         label: "HTML5",       color: "#E34F26" },
-  { icon: <SiCss />,           label: "CSS3",        color: "#1572B6" },
-  { icon: <FaDatabase />,      label: "SQL",         color: "#336791" },
-  { icon: <VscTerminalBash />, label: "Shell",       color: "#89E051" },
+// Counts from my ~/.zsh_history (Dec 2026), filtered to the interesting stuff.
+// Only command words are shown, never arguments.
+const history: { count: number; cmd: string; note?: string }[] = [
+  { count: 56, cmd: "git stash pop" },
+  { count: 13, cmd: "git pull --rebase origin" },
+  { count: 10, cmd: "sail artisan tinker" },
+  { count: 7, cmd: "sail composer phpstan" },
+  { count: 4, cmd: "sail artisan horizon:terminate" },
+  { count: 4, cmd: "sail artisan test" },
+  { count: 2, cmd: "sail artisan migrate:fresh --seed" },
+  { count: 2, cmd: "git rebase --abort", note: "it happens" },
+  { count: 1, cmd: "composer test:parallel" },
+  { count: 1, cmd: "colima start --cpu" },
+  { count: 1, cmd: "git bisect run sail artisan test" },
+  { count: 1, cmd: 'mysql -e "EXPLAIN ANALYZE <query>"' },
 ];
 
-const row2: SkillIcon[] = [
-  { icon: <SiReact />,     label: "React",    color: "#61DAFB" },
-  { icon: <SiNextdotjs />, label: "Next.js",  color: "var(--text)" },
-  { icon: <SiNodedotjs />, label: "Node.js",  color: "#339933" },
-  { icon: <SiVuedotjs />,  label: "Vue.js",   color: "#4FC08D" },
-  { icon: <SiExpress />,   label: "Express",  color: "var(--text)" },
-  { icon: <SiLaravel />,   label: "Laravel",  color: "#FF2D20" },
-  { icon: <SiFlask />,     label: "Flask",    color: "var(--text)" },
-  { icon: <SiFastapi />,   label: "FastAPI",  color: "#009688" },
-  { icon: <SiPandas />,    label: "Pandas",   color: "#6B40A8" },
-  { icon: <SiNumpy />,     label: "NumPy",    color: "#4DABCF" },
+// Commands I'm learning next. Kept separate from the real history on purpose.
+const nextUp: { cmd: string; note: string }[] = [
+  { cmd: "git worktree add ../hotfix main", note: "fix main without stashing" },
+  { cmd: "git reflog", note: "undo the undo" },
+  { cmd: "parallel -j8 <cmd> ::: <inputs>", note: "do it 8 at a time" },
 ];
 
-const row3: SkillIcon[] = [
-  { icon: <SiGit />,         label: "Git",          color: "#F05032" },
-  { icon: <SiDocker />,      label: "Docker",       color: "#2496ED" },
-  { icon: <SiRedis />,       label: "Redis",        color: "#DC382D" },
-  { icon: <SiPostgresql />,  label: "PostgreSQL",   color: "#4169E1" },
-  { icon: <SiMysql />,       label: "MySQL",        color: "#4479A1" },
-  { icon: <SiGooglecloud />, label: "Google Cloud", color: "#4285F4" },
-  { icon: <SiLinux />,       label: "Linux",        color: "#FCC624" },
-  { icon: <FaDatabase />,    label: "ChromaDB",     color: "#E97627" },
+const stack: [string, string][] = [
+  ["every day", "php, laravel, livewire, alpine.js, blade, tailwind, mysql, git"],
+  ["comfortable", "vue, typescript, react, next.js, python, flask, redis, docker, postgres"],
+  ["also used", "c, c++, java, assembly, node.js, express, fastapi, pandas, numpy, matplotlib, tkinter, chromadb, google cloud, linux"],
+  ["learning", "rust, three.js"],
 ];
 
-type TooltipState = { visible: boolean; text: string; x: number; y: number };
+// the terminal stays dark in both themes, like a real one
+const T = { bg: "#0D1422", text: "#E8EBF2", muted: "#7F8BA5", prompt: "#4FAF94", note: "#8693AD", cursor: "#F6E27F" };
 
-function IconRow({
-  items,
-  reverse = false,
-  speed = 30,
-  onShow,
-  onMove,
-  onHide,
-}: {
-  items: SkillIcon[];
-  reverse?: boolean;
-  speed?: number;
-  onShow: (text: string, x: number, y: number) => void;
-  onMove: (x: number, y: number) => void;
-  onHide: () => void;
-}) {
-  const doubled = [...items, ...items];
+function Prompt({ children }: { children: React.ReactNode }) {
   return (
-    <div
-      className="overflow-hidden w-full"
-      style={{
-        maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
-      }}
-    >
-      <div
-        className={reverse ? "marquee-track-reverse" : "marquee-track"}
-        style={{ animationDuration: `${speed}s` }}
-      >
-        {doubled.map((item, i) => (
-          <div
-            key={`${item.label}-${i}`}
-            className="shrink-0 flex items-center justify-center"
-            style={{ margin: "0 32px" }}
-          >
-            <span
-              className="text-4xl block transition-all duration-300"
-              style={{ color: item.color, opacity: 0.9 }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.opacity = "1";
-                el.style.transform = "scale(1.35)";
-                const rect = el.getBoundingClientRect();
-                onShow(item.label, rect.left + rect.width / 2, rect.top);
-              }}
-              onMouseMove={(e) => onMove(e.clientX, e.clientY)}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.opacity = "0.9";
-                el.style.transform = "scale(1)";
-                onHide();
-              }}
-            >
-              {item.icon}
-            </span>
-          </div>
-        ))}
-      </div>
+    <div>
+      <span style={{ color: T.prompt }}>~</span> <span style={{ color: T.muted }}>$</span>{" "}
+      <span style={{ color: T.text }}>{children}</span>
     </div>
   );
 }
 
 export default function Skills() {
-  const [tooltip, setTooltip] = useState<TooltipState>({ visible: false, text: "", x: 0, y: 0 });
-
-  const showTooltip = (text: string, x: number, y: number) =>
-    setTooltip({ visible: true, text, x, y });
-  const moveTooltip = (x: number, y: number) =>
-    setTooltip((t) => ({ ...t, x, y }));
-  const hideTooltip = () =>
-    setTooltip((t) => ({ ...t, visible: false }));
-
   const headerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
@@ -139,81 +61,99 @@ export default function Skills() {
       },
       { threshold: 0.1 }
     );
-    [headerRef, bodyRef].forEach(
-      (r) => r.current && observer.observe(r.current)
-    );
+    [headerRef, bodyRef].forEach((r) => r.current && observer.observe(r.current));
     return () => observer.disconnect();
   }, []);
 
   return (
     <section id="skills" style={{ backgroundColor: "var(--bg-alt)" }}>
-      {/* fixed tooltip */}
-      {tooltip.visible && (
-        <div
-          className="font-mono text-xs px-3 py-1.5 pointer-events-none z-[9990]"
-          style={{
-            position: "fixed",
-            left: tooltip.x,
-            top: tooltip.y - 44,
-            transform: "translateX(-50%)",
-            backgroundColor: "var(--text)",
-            color: "var(--bg)",
-            whiteSpace: "nowrap",
-            boxShadow: "0 4px 16px var(--shadow)",
-          }}
-        >
-          {tooltip.text}
-        </div>
-      )}
-
       <div className="section">
-        {/* heading */}
+
         <div
           ref={headerRef}
-          className="flex items-center gap-4 mb-16"
+          className="mb-16"
           style={{
             opacity: 0,
             transform: "translateY(24px)",
             transition: "opacity 0.6s ease, transform 0.6s ease",
           }}
         >
-          <h2 className="text-2xl md:text-3xl font-semibold" style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}>
-            skills
-          </h2>
+          <h2 className="section-title">Tools I reach for</h2>
         </div>
 
-        {/* icon rows */}
         <div
           ref={bodyRef}
-          className="space-y-16"
           style={{
+            maxWidth: "760px",
             opacity: 0,
             transform: "translateY(28px)",
             transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
           }}
         >
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest mb-8"
-              style={{ color: "var(--muted)" }}>
-              languages
-            </p>
-            <IconRow items={row1} speed={28} onShow={showTooltip} onMove={moveTooltip} onHide={hideTooltip} />
-          </div>
+          <div
+            role="figure"
+            aria-label="Terminal showing my most-used commands and my stack"
+            style={{
+              backgroundColor: T.bg,
+              color: T.muted,
+              border: "1px solid var(--border)",
+              borderRadius: "12px",
+              overflow: "hidden",
+              lineHeight: 1.8,
+            }}
+            className="text-[0.74rem] sm:text-[0.82rem]"
+          >
+            {/* window bar */}
+            <div
+              className="flex items-center gap-2"
+              style={{ padding: "0.7rem 1rem", borderBottom: "1px solid rgba(160,180,220,0.1)" }}
+            >
+              {[0, 1, 2].map((i) => (
+                <span key={i} style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: "rgba(160,180,220,0.2)" }} />
+              ))}
+              <span style={{ marginLeft: "auto", marginRight: "auto", fontSize: "0.7rem", color: T.muted }}>zsh</span>
+            </div>
 
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest mb-8"
-              style={{ color: "var(--muted)" }}>
-              frameworks & libraries
-            </p>
-            <IconRow items={row2} reverse speed={34} onShow={showTooltip} onMove={moveTooltip} onHide={hideTooltip} />
-          </div>
+            <div style={{ padding: "1.25rem 1.4rem 1.4rem", overflowX: "auto" }}>
+              <Prompt>history | grep -E &quot;rebase|stash|artisan|phpstan|parallel|colima|bisect|EXPLAIN&quot; | sort | uniq -c | sort -rn</Prompt>
+              <div style={{ margin: "0.35rem 0 1.1rem" }}>
+                {history.map((h) => (
+                  <div key={h.cmd} style={{ whiteSpace: "pre" }}>
+                    <span style={{ color: T.muted }}>{String(h.count).padStart(6, " ")}</span>{" "}
+                    <span style={{ color: T.text }}>{h.cmd}</span>
+                    {h.note && <span style={{ color: T.note }}>{`    # ${h.note}`}</span>}
+                  </div>
+                ))}
+                <div style={{ color: T.note, marginTop: "0.35rem" }}>
+                  # not shown: 344 clears, and 15 attempts at typing it (cleafd, cxlear, clkwnfjkew)
+                </div>
+              </div>
 
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest mb-8"
-              style={{ color: "var(--muted)" }}>
-              tools & platforms
-            </p>
-            <IconRow items={row3} speed={25} onShow={showTooltip} onMove={moveTooltip} onHide={hideTooltip} />
+              <Prompt>cat next-up.txt</Prompt>
+              <div style={{ margin: "0.35rem 0 1.1rem" }}>
+                {nextUp.map((n) => (
+                  <div key={n.cmd} className="flex flex-col sm:flex-row sm:gap-4" style={{ marginBottom: "0.2rem" }}>
+                    <span className="sm:min-w-[22rem] shrink-0" style={{ color: T.text }}>{n.cmd}</span>
+                    <span style={{ color: T.note }}># {n.note}</span>
+                  </div>
+                ))}
+              </div>
+
+              <Prompt>cat stack.txt</Prompt>
+              <div style={{ margin: "0.35rem 0 1.1rem" }}>
+                {stack.map(([label, value]) => (
+                  <div key={label} className="flex flex-col sm:flex-row sm:gap-4" style={{ marginBottom: "0.2rem" }}>
+                    <span className="sm:min-w-[8.5rem] shrink-0" style={{ color: T.muted }}>{label}:</span>
+                    <span style={{ color: T.text }}>{value}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div>
+                <span style={{ color: T.prompt }}>~</span> <span style={{ color: T.muted }}>$</span>{" "}
+                <span className="term-cursor" style={{ backgroundColor: T.cursor }} />
+              </div>
+            </div>
           </div>
         </div>
 

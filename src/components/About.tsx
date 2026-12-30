@@ -80,7 +80,7 @@ export default function About() {
   };
 
   return (
-    <section id="about">
+    <section id="about" style={{ overflowX: "clip" }}>
       <div className="section">
         {/* section label */}
         <div
@@ -92,12 +92,7 @@ export default function About() {
             transition: "opacity 0.6s ease, transform 0.6s ease",
           }}
         >
-          <h2
-            className="text-2xl md:text-3xl font-semibold"
-            style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}
-          >
-            About me
-          </h2>
+          <h2 className="section-title">A bit about me</h2>
         </div>
 
         <div className="grid md:grid-cols-[1fr_320px] gap-16 items-center">
@@ -112,38 +107,20 @@ export default function About() {
             }}
           >
             <div className="space-y-6">
-              <p style={{ color: "var(--muted)", lineHeight: 1.9, fontSize: "1rem" }}>
+              <p style={{ color: "var(--muted)", lineHeight: 1.95, fontSize: "0.9rem" }}>
                 Hey, I&apos;m Yashika. I&apos;m a software engineer at{" "}
                 <span className="mark">Ludus</span>, where I ship marketing
                 features and migrate legacy PHP pages into the modern Laravel app. It&apos;s the kind of work where
                 success means nobody notices anything changed, except that it got
                 faster and easier to build on.
               </p>
-              <p style={{ color: "var(--muted)", lineHeight: 1.9, fontSize: "1rem" }}>
+              <p style={{ color: "var(--muted)", lineHeight: 1.95, fontSize: "0.9rem" }}>
                 Before that, I built a seating chart engine for Ludus that won an{" "}
                 <span className="mark">Amazon Sigma Award</span>, and interned at{" "}
                 <span style={{ color: "var(--text)" }}>Deque</span>, where I
                 learned way more about accessibility than I expected and genuinely
                 started to care about it.
               </p>
-            </div>
-
-            {/* stats */}
-            <div className="grid grid-cols-3 gap-6 mt-10">
-              {[
-                { num: "5+", label: "years coding" },
-                { num: "10+", label: "tech stacks" },
-                { num: "★", label: "Amazon Sigma Award" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <div className="text-3xl font-bold mb-1" style={{ color: "var(--text)" }}>
-                    {s.num}
-                  </div>
-                  <div className="font-mono text-xs" style={{ color: "var(--muted)" }}>
-                    {s.label}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
 

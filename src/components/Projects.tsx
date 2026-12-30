@@ -70,12 +70,7 @@ export default function Projects() {
             transition: "opacity 0.6s ease, transform 0.6s ease",
           }}
         >
-          <h2
-            className="text-2xl md:text-3xl font-semibold"
-            style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}
-          >
-            things I&apos;ve built
-          </h2>
+          <h2 className="section-title">Things I&apos;ve built</h2>
         </div>
 
         <div
@@ -116,7 +111,7 @@ export default function Projects() {
               <p className="font-mono" style={{ fontSize: "0.72rem", color: "var(--text)", marginBottom: "1rem" }}>
                 {featured.highlight}
               </p>
-              <p style={{ fontSize: "0.92rem", lineHeight: 1.8, color: "var(--muted)", marginBottom: "1.5rem" }}>
+              <p style={{ fontSize: "0.85rem", lineHeight: 1.85, color: "var(--muted)", marginBottom: "1.5rem" }}>
                 {featured.description}
               </p>
               <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
@@ -197,7 +192,7 @@ export default function Projects() {
                   {/* index */}
                   <span
                     style={{
-                      fontFamily: "monospace",
+                      fontFamily: "var(--font-mono)",
                       fontSize: "0.72rem",
                       color: isActive ? "var(--text)" : "var(--muted)",
                       minWidth: "1.8rem",
@@ -235,7 +230,7 @@ export default function Projects() {
                       <span
                         key={t}
                         style={{
-                          fontFamily: "monospace",
+                          fontFamily: "var(--font-mono)",
                           fontSize: "0.65rem",
                           color: isActive ? "var(--text)" : "var(--muted)",
                           padding: "0.2rem 0.55rem",
@@ -274,7 +269,7 @@ export default function Projects() {
                     {p.highlight && (
                       <p
                         style={{
-                          fontFamily: "monospace",
+                          fontFamily: "var(--font-mono)",
                           fontSize: "0.7rem",
                           color: "var(--text)",
                           marginBottom: "0.6rem",
@@ -283,7 +278,7 @@ export default function Projects() {
                         {p.highlight}
                       </p>
                     )}
-                    <p style={{ fontSize: "0.88rem", lineHeight: 1.8, color: "var(--muted)" }}>
+                    <p style={{ fontSize: "0.82rem", lineHeight: 1.85, color: "var(--muted)" }}>
                       {p.description}
                     </p>
                   </div>

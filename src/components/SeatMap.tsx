@@ -128,7 +128,7 @@ export default function SeatMap() {
         x={CX}
         y={28}
         textAnchor="middle"
-        style={{ fill: "var(--muted)", fontFamily: "'Space Mono', monospace", fontSize: 8, letterSpacing: "0.2em" }}
+        style={{ fill: "var(--muted)", fontFamily: "var(--font-mono)", fontSize: 8, letterSpacing: "0.2em" }}
       >
         STAGE
       </text>
@@ -177,7 +177,7 @@ export default function SeatMap() {
             <text
               y={1}
               textAnchor="middle"
-              style={{ fill: "var(--bg)", fontFamily: "'Space Mono', monospace", fontSize: 7.5 }}
+              style={{ fill: "var(--bg)", fontFamily: "var(--font-mono)", fontSize: 7.5 }}
             >
               {held.label} · held
             </text>

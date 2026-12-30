@@ -46,39 +46,12 @@ export default function Hero() {
               </p>
             </div>
 
-            {/* name */}
-            <div style={{ lineHeight: 0.92 }}>
-              {/* outlined first name */}
-              <div
-                style={{
-                  fontSize: "clamp(3.8rem, 7.5vw, 6.5rem)",
-                  fontWeight: 900,
-                  letterSpacing: "-0.03em",
-                  color: "transparent",
-                  WebkitTextStroke: "2px var(--text)",
-                }}
-              >
-                Yashika
-              </div>
-              {/* solid last name */}
-              <div
-                style={{
-                  fontSize: "clamp(3.8rem, 7.5vw, 6.5rem)",
-                  fontWeight: 900,
-                  letterSpacing: "-0.03em",
-                  color: "var(--text)",
-                }}
-              >
-                Desai
-              </div>
-            </div>
-
             {/* description */}
             <p
               style={{
-                fontSize: "1rem",
+                fontSize: "0.95rem",
                 color: "var(--muted)",
-                lineHeight: 1.9,
+                lineHeight: 1.95,
                 maxWidth: "420px",
               }}
             >

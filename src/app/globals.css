@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
-
 @import "tailwindcss";
 
 :root {
@@ -48,13 +46,9 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Space Grotesk', sans-serif;
+  /* the whole site is set in mono; section titles use the serif */
+  font-family: var(--font-mono), ui-monospace, monospace;
   overflow-x: hidden;
-  cursor: none;
-}
-
-*, *::before, *::after {
-  cursor: none !important;
 }
 
 ::selection {
@@ -66,13 +60,46 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
 
-.font-mono { font-family: 'Space Mono', monospace; }
+.font-mono { font-family: var(--font-mono), ui-monospace, monospace; }
+.font-serif { font-family: var(--font-serif), Georgia, serif; }
+
+/* section headings: one style everywhere, sentence case */
+.section-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
 
 /* emphasised words, bold ink in light mode, butter yellow in dark mode */
 .mark {
   color: var(--emphasis);
   font-weight: 600;
 }
+
+/* key: value rows (Education, Tools); one label column width site-wide, stacked on phones */
+.kv-list {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 1.1rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .kv-list { grid-template-columns: 1fr; gap: 0.15rem; }
+  .kv-list dd { margin-bottom: 0.9rem !important; }
+}
+
+/* terminal cursor in the Tools section */
+.term-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  animation: term-blink 1.1s steps(1) infinite;
+}
+@keyframes term-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .term-cursor { animation: none; } }
 
 /* theme switch: fade colours instead of snapping */
 body, section, nav * {
@@ -90,31 +117,6 @@ body, section, nav * {
 
 @media (max-width: 768px) {
   .section { padding: 80px 1.25rem; }
-}
-
-/* marquee */
-@keyframes marquee-left {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-@keyframes marquee-right {
-  0%   { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-left 32s linear infinite;
-}
-.marquee-track-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-right 36s linear infinite;
-}
-.marquee-track:hover,
-.marquee-track-reverse:hover {
-  animation-play-state: paused;
 }
 
 /* photo float */

@@ -77,12 +77,7 @@ export default function OffHours() {
             transition: "opacity 0.6s ease, transform 0.6s ease",
           }}
         >
-          <h2
-            className="text-2xl md:text-3xl font-semibold"
-            style={{ color: "var(--text)", fontFamily: "'Times New Roman', Times, serif" }}
-          >
-            when I&apos;m not coding
-          </h2>
+          <h2 className="section-title">When I&apos;m not coding</h2>
         </div>
 
         <div
@@ -145,8 +140,8 @@ export default function OffHours() {
                   {h.tag}
                 </span>
               </div>
-              <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text)" }}>{h.title}</h3>
-              <p style={{ fontSize: "0.82rem", lineHeight: 1.65, color: "var(--muted)" }}>{h.text}</p>
+              <h3 style={{ fontSize: "0.92rem", fontWeight: 500, color: "var(--text)" }}>{h.title}</h3>
+              <p style={{ fontSize: "0.74rem", lineHeight: 1.7, color: "var(--muted)" }}>{h.text}</p>
             </div>
           ))}
         </div>
@@ -157,8 +152,8 @@ export default function OffHours() {
           style={{
             marginTop: "3.5rem",
             maxWidth: "620px",
-            fontSize: "1rem",
-            lineHeight: 1.8,
+            fontSize: "0.9rem",
+            lineHeight: 1.9,
             color: "var(--muted)",
             opacity: 0,
             transform: "translateY(20px)",

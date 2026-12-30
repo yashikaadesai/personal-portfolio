@@ -76,23 +76,24 @@ export default function Contact() {
           {/* big headline */}
           <h2
             style={{
-              fontSize: "clamp(3rem, 9vw, 7.5rem)",
-              fontWeight: 900,
-              lineHeight: 0.92,
-              letterSpacing: "-0.03em",
+              fontFamily: "var(--font-serif)",
+              fontSize: "clamp(3.2rem, 9vw, 7.5rem)",
+              fontWeight: 400,
+              lineHeight: 0.95,
+              letterSpacing: "-0.02em",
               color: "var(--text)",
               marginBottom: "2rem",
             }}
           >
             let&apos;s work
             <br />
-            <span className="mark">together.</span>
+            <em style={{ color: "var(--emphasis)" }}>together.</em>
           </h2>
 
           <p
             style={{
-              fontSize: "1rem",
-              lineHeight: 1.75,
+              fontSize: "0.9rem",
+              lineHeight: 1.85,
               color: "var(--muted)",
               maxWidth: "440px",
             }}
